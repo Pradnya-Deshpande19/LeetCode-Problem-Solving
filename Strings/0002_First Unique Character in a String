@@ -1,0 +1,21 @@
+int firstUniqChar(char* s) {
+    int i;
+    for (i = 0; s[i] != '\0'; i++)
+    {
+        int unique = 1;
+        for (int j = 0; s[j] != '\0'; j++)
+        {
+            if (i != j && s[i] == s[j])
+            {
+                unique = 0;
+                break;
+            }
+        }
+
+        if (unique == 1)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
