@@ -1,0 +1,35 @@
+struct ListNode* deleteMiddle(struct ListNode* head) {
+    struct ListNode *tempHead = head;
+    int count = 0;
+    if (head == NULL)
+    {
+        return NULL;
+    }
+
+    while (tempHead != NULL)
+    {
+        count++;
+        tempHead = tempHead -> next;
+    }
+
+    int mid = (count / 2) + 1;
+    int val = 1;
+    struct ListNode *currentNode = head;
+    while (currentNode != NULL)
+    {
+        if (count == 1)
+        {
+            return NULL;
+        }
+
+        if (val + 1 == mid)
+        {
+            currentNode -> next = currentNode -> next -> next;
+            break;
+        }
+        val++;
+        currentNode = currentNode -> next;
+    }
+
+    return head;
+}
