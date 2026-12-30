@@ -1,0 +1,30 @@
+
+int arrayPairSum(int* nums, int numsSize)
+{
+    if (nums == NULL || numsSize == 0)
+        return 0;
+
+    int freq[20001] = {0};
+
+    for (int i = 0; i < numsSize; i++)
+    {
+        freq[nums[i] + 10000]++;
+    }
+
+    int sum = 0;
+    int take = 1;
+
+    for (int i = 0; i < 20001; i++)
+    {
+        while (freq[i] > 0)
+        {
+            if (take)
+                sum += i - 10000;
+
+            take = !take;
+            freq[i]--;
+        }
+    }
+
+    return sum;
+}
