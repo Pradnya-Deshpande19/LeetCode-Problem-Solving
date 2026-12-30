@@ -1,0 +1,50 @@
+bool isPalindrome(struct ListNode* head) {
+    if (head == NULL)
+    {
+        return false;
+    }
+
+    int count = 0;
+    struct ListNode *temp = head;
+    while (temp != NULL)
+    {
+        count++;
+        temp = temp -> next;
+    }
+
+    if (count == 1)
+    {
+        return true;
+    }
+
+    int *arr = malloc (count * sizeof (int));
+    if (arr == NULL)
+    {
+        return false;
+    }
+
+    int i = 0;
+    struct ListNode *var = head;
+    while (var != NULL)
+    {
+        arr[i] = var -> val;
+        i++;
+        var = var -> next;
+    }
+
+    int startI = 0;
+    int endI = count - 1;
+
+    bool result = true;
+    while (startI < endI)
+    {
+        if (arr[startI] != arr[endI])
+        {
+            result = false;
+        }
+        startI++;
+        endI--;
+    }
+    free (arr);
+    return result;
+}
