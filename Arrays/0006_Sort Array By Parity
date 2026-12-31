@@ -1,0 +1,37 @@
+int* sortArrayByParity(int *nums, int numsSize, int* returnSize) {
+    int *returnArray;
+    int countEven = 0;
+
+    returnArray = malloc (numsSize * sizeof(int));
+    if (returnArray == NULL)
+    {
+        return NULL;
+    }
+
+    if (nums == NULL || numsSize == 0)
+    {
+        return NULL;
+    }
+
+    for (int i = 0; i < numsSize; i++)
+    {
+        if (nums[i] % 2 == 0)
+        {
+            returnArray[countEven] = nums[i];
+            countEven++;
+        }
+    }
+
+    for (int i = 0; i < numsSize; i++)
+    {
+        if (nums[i] % 2 != 0)
+        {
+           returnArray [countEven] = nums[i];
+           countEven++; 
+        }
+    }
+
+    *returnSize = numsSize;
+    return returnArray;
+}
+
