@@ -1,0 +1,17 @@
+struct ListNode* deleteDuplicates(struct ListNode* head) {
+    struct ListNode *currentNode = head;
+
+    while (currentNode != NULL && currentNode -> next != NULL)
+    {
+        if ((currentNode -> val) == (currentNode -> next -> val))
+        {
+            currentNode -> next = currentNode -> next -> next;
+        }
+        else
+        {
+            currentNode = currentNode -> next;
+        }
+    }   
+
+    return head;
+}
